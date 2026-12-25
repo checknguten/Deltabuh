@@ -1,0 +1,17 @@
+name: Transfer SteamDelta ZIPs to draft
+on:
+  push:
+    branches: [transfer-496891373]
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: gh release upload steamdelta-1.2.7 --repo checknguten/Deltabuh SteamDelta-source.zip SteamDelta-Server-win-x64.zip SteamDelta-Client-win-x64.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
