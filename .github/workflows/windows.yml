@@ -1,0 +1,46 @@
+name: SteamDelta Windows
+on:
+  push:
+    branches: [main, 'dev/windows-builds']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 10f2f770aa02675b8295b91f318a3dd4804c9b48
+          path: incoming
+          sparse-checkout: SteamDelta-source.zip
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Verify source, build both applications and run synthetic tests
+        shell: pwsh
+        run: ./Build-Windows.ps1 -Build $env:GITHUB_RUN_NUMBER -Attempt $env:GITHUB_RUN_ATTEMPT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PREFIX }}-Client-win-x64
+          path: stage/release/Client/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PREFIX }}-Server-win-x64
+          path: stage/release/Server/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PREFIX }}-source
+          path: source/
+          include-hidden-files: true
+          if-no-files-found: error

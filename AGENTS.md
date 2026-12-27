@@ -1,0 +1,3 @@
+# Working on SteamDelta
+
+Read BUILD.md, ARCHITECTURE.md and the README inside the pinned source ZIP before changing a package. Keep the transfer branch and draft releases intact. Never commit application data, account information or game files. Use the synthetic test suite in a disposable directory. Keep both applications and their source on the same product version and build number. Record evidence in CHANGELOG.md and regression cases in LESSONS_LEARNED.md. Preserve rollback, file verification and existing installation safety checks. Do not start a live transfer or change a Steam installation as part of CI.
