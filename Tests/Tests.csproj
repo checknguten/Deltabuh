@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Core/Core.csproj"/></ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SteamKit2" Version="3.4.0"/>
+    <Compile Include="../Server/ManifestFiles.cs"/>
+    <Compile Include="../Server/Store.cs"/>
+    <Compile Include="../Server/FullInstall.cs"/>
+    <Compile Include="../Server/Catalog.cs"/>
+  </ItemGroup>
+</Project>

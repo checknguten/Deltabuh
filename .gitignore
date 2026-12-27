@@ -1,3 +1,9 @@
+bin/
+obj/
+release/
+.vs/
+*.user
+
 /incoming/
 /source/
 /stage/

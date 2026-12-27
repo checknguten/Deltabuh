@@ -1,3 +1,8 @@
-# Coverage limits
+# Coverage and limits
 
-The transfer workflow only copies files. The new build checks do not establish live service access, target-machine support, signing or interactive UI behavior. The original source is maintained as an archive. Update both pins to use a newer snapshot.
+- Full downloads target Windows x64 public builds with a Steam-provided installation directory. Private branches, unsupported parent-app layouts, missing required manifests and unresolved file conflicts stop planning. Shared prerequisites are references. Steam may install them or verify additional files.
+- Steam can return partial package information. Unresolved candidates require individual Steam checks. Reconnect and retry after service failures. DLC without verified license evidence remains unavailable for addition.
+- A two-way conflict can be reviewed if independent grants otherwise agree and both resulting plans validate. More complex combinations require Steam. Compatible grants with no conflicting files are combined. Review the depot list before confirming.
+- Generated ACFs describe the verified export at completion. Later file changes require a fresh checklist. If another process creates an ACF during download, the verified folder is retained and the existing record is preserved. Keep exports outside live libraries.
+- The [public product snapshot](https://api.steamcmd.net/v1/info/2767030) for Marvel Rivals showed build 27646505, folder MarvelRivals and public manifests for 2767031, 2767032 and 2767033. [Depot listings](https://steamdb.info/app/2767030/depots/) associated 2767031 with [free package 989230](https://steamdb.info/sub/989230/) and 2767033 with 989229. No package was shown for 2767032. Two shared redistributables use provider 228980. The high-resolution DLC has its own AppID and paired depots. This snapshot cannot establish a particular account's grants or the original error. The resolver uses live Steam metadata and has no title-specific rules.
+- Synthetic tests and Windows startup checks do not establish live Steam behavior, interactive DPI layouts, code signing or compatibility with every supported Windows edition.

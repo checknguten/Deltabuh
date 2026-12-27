@@ -1,5 +1,5 @@
 # Next checks
 
-1. Keep the source pin and package version in sync on each approved update.
-2. Exercise startup with clean, disposable Windows profiles before certifying each target OS.
-3. Add a dedicated offline UI test mode before collecting window screenshots. Keep live account activity outside CI.
+1. Validate signed-in ACF-only planning with different package combinations and DLC against a known Steam installation.
+2. Exercise an interrupted large download on an authorized disposable target and compare Steam's subsequent verification.
+3. Check keyboard navigation, high DPI and compact remote desktops for the edition and install review dialogs.
