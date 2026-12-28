@@ -1,0 +1,36 @@
+name: Attach verified SteamDelta 1.2.8 build 3 to draft
+on:
+  push:
+    branches: [transfer-500223798]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check release target and download original Actions ZIPs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=checknguten/Deltabuh
+          sha=8cb7ef01a8d28c29c34804ae996be69a19cc9017
+          gh api "repos/$repo/releases/500223798" | jq -e --arg sha "$sha" '.draft and .target_commitish == $sha and .tag_name == "steamdelta-1.2.8" and (.assets | length == 0)'
+          gh api "repos/$repo/actions/runs/52176969397" | jq -e --arg sha "$sha" '.head_sha == $sha and .conclusion == "success" and .run_number == 3 and .run_attempt == 1'
+          prefix=SteamDelta-v1.2.8-build3
+          gh api "repos/$repo/actions/artifacts/18003350731/zip" > "$prefix-Client-win-x64.zip"
+          gh api "repos/$repo/actions/artifacts/18003810379/zip" > "$prefix-Server-win-x64.zip"
+          gh api "repos/$repo/actions/artifacts/18002797846/zip" > "$prefix-source.zip"
+          cat > "$prefix-SHA256SUMS.txt" <<'SUMS'
+          231dd830364c5a9c452a59fa698c4dfd7ec73ab7a86254b985dd7ac823513167  SteamDelta-v1.2.8-build3-Client-win-x64.zip
+          b926a28b360fb3cbdb9c610b67028d246ff9b2fe868ce386b08bbdf98a731abb  SteamDelta-v1.2.8-build3-Server-win-x64.zip
+          566296a0085e74af36bca89f2f541db70b93eebf294e35e5e001bdce16f27241  SteamDelta-v1.2.8-build3-source.zip
+          SUMS
+          sha256sum --check "$prefix-SHA256SUMS.txt"
+      - name: Upload verified files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload steamdelta-1.2.8 --repo checknguten/Deltabuh SteamDelta-v1.2.8-build3-*.zip SteamDelta-v1.2.8-build3-SHA256SUMS.txt
